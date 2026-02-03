@@ -47,9 +47,15 @@ services:
     ports:
       - "8000:8000"
     environment:
-      OLAP_DSN: postgresql://airflow:airflow@host.docker.internal:5434/olap
+      OLAP_DSN: postgresql://airflow:airflow@airflow-db:5432/olap
       KEYCLOAK_SERVER_URL: http://keycloak:8080/
       KEYCLOAK_REALM: reports-realm
       KEYCLOAK_CLIENT_ID: reports-api
     depends_on:
       - keycloak
+    networks:
+      - default
+      - airflow_dag_sample
+networks:
+  airflow_dag_sample:
+    external: true
